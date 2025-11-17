@@ -1,0 +1,2 @@
+pkgout: ./ # 输出的lpk包的位置
+icon: ./apps/client/src/assets/icon.png   # 图标文件的位置

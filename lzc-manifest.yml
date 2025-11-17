@@ -1,0 +1,20 @@
+lzc-sdk-version: '0.1'
+name: Trilium Next
+package: triliumnext.cby.io
+version: 0.99.5
+application:
+  subdomain: triliumnext
+  background_task: true
+  multi_instance: true
+  gpu_accel: false
+  public_path:
+    - /
+  routes:
+    - /=http://triliumnext.triliumnext.cby.io.lzcapp:8080/
+services:
+  triliumnext: # 应用名字可以自定义，但是不能使用app
+    image: dev.baiyun.heiyu.space/lzc/triliumnext:0.99.5
+    binds:
+      - /lzcapp/var/trilium-next-data:/home/node/trilium-data
+    environment:
+      - TRILIUM_DATA_DIR=/home/node/trilium-data
